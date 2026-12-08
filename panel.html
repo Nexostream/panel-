@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth overflow-x-clip">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#080809" />
+  <title>NEXO | Panel Mayorista Streaming — Herramientas para tu Negocio Digital</title>
+  <meta name="description" content="Todo lo que necesitas para iniciar, gestionar y hacer crecer tu negocio streaming. Precios de proveedor, gestor de clientes, catálogo web, capacitación y soporte." />
+
+  <!-- Fuentes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #080809;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, sans-serif;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(240, 0, 22, 0.55);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 31, 47, 0.85);
+    }
+
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.2s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      50%, 100% { left: 160%; }
+    }
+
+    .glow-crimson {
+      box-shadow: 0 10px 30px -5px rgba(240, 0, 22, 0.45);
+    }
+    .glow-crimson:hover {
+      box-shadow: 0 14px 38px -4px rgba(255, 31, 47, 0.65);
+    }
+
+    /* Flecha animada en los corchetes desplegables de los packs */
+    details.pack-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+    details.pack-accordion[open] summary .chevron-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-[#080809] text-white antialiased overflow-x-clip selection:bg-[#F00016] selection:text-white">
+
+  <div class="min-h-[100dvh] w-full max-w-full bg-[#080809] text-white flex flex-col overflow-x-clip">
+
+    <!-- ===================================================================== -->
+    <!-- GUIA: ENCABEZADO SUPERIOR                                             -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 w-full bg-[#080809]/90 backdrop-blur-2xl border-b border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center min-w-0">
+          <a href="#" class="font-extrabold text-sm sm:text-2xl tracking-wider sm:tracking-widest text-white flex items-center select-none truncate">
+            <span>NEXO</span>
+            <span class="text-neutral-600 mx-1.5 sm:mx-2 font-light">|</span>
+            <span class="text-[#F00016]">PANEL STREAMING<span class="text-white text-xs sm:text-base align-super ml-0.5 font-black">™</span></span>
+          </a>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-7 lg:gap-8 text-xs font-bold uppercase tracking-wider text-neutral-400">
+          <a href="#que-es" class="hover:text-white transition-colors">¿Qué es?</a>
+          <a href="#problemas" class="hover:text-white transition-colors">Soluciones</a>
+          <a href="#funcionamiento" class="hover:text-white transition-colors">Cómo Funciona</a>
+          <a href="#pruebas" class="hover:text-white transition-colors">Pruebas</a>
+          <a href="#packs" class="hover:text-white transition-colors">Packs</a>
+          <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+        </nav>
+
+        <div class="flex items-center shrink-0">
+          <a href="#packs" class="px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#F00016] hover:bg-[#FF1F2F] text-white font-extrabold text-[10px] sm:text-xs uppercase tracking-wider transition-all duration-200 shadow-lg shadow-red-950/60 cursor-pointer active:scale-95 whitespace-nowrap">
+            VER PACKS
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 w-full max-w-full overflow-x-clip">
+
+      <!-- =================================================================== -->
+      <!-- GUIA: HERO PRINCIPAL (TITULO Y BOTONES PRINCIPALES)                 -->
+      <!-- =================================================================== -->
+      <section class="relative pt-8 sm:pt-14 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[320px] sm:w-[820px] h-[280px] sm:h-[360px] bg-[#F00016]/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col items-center space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F00016]/10 border border-[#F00016]/30 text-[#ff4d5e] text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#F00016] animate-pulse"></span>
+            PAGO ÚNICO · SIN MENSUALIDADES OBLIGATORIAS
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.08] uppercase max-w-4xl mx-auto break-words">
+            TODO LO QUE NECESITAS PARA INICIAR, GESTIONAR Y HACER CRECER TU NEGOCIO STREAMING.
+          </h1>
+
+          <p class="text-sm sm:text-lg text-neutral-300 font-light leading-relaxed max-w-2xl mx-auto">
+            Accede a precios de proveedor, herramientas digitales, capacitación y soporte desde un mismo lugar. Tú enfócate en conseguir clientes y vender. <strong class="text-white font-semibold">NEXO te proporciona las herramientas para facilitar el resto.</strong>
+          </p>
+
+          <div class="w-full max-w-xl flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2">
+            <button
+              type="button"
+              onclick="openModal('pricesModal')"
+              class="w-full sm:flex-1 py-4 px-6 rounded-2xl bg-[#F00016] hover:bg-[#FF1F2F] text-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2 btn-shimmer glow-crimson"
+            >
+              <span>📊 Ver servicios y precios</span>
+            </button>
+
+            <a
+              href="#packs"
+              class="w-full sm:flex-1 py-4 px-6 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.15] hover:border-white/30 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
+            >
+              <span>💎 Ver packs de acceso</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: ¿QUÉ ES EL PANEL STREAMING?                                   -->
+      <!-- =================================================================== -->
+      <section id="que-es" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/[0.06]">
+        <div class="rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#13131a] via-[#0d0d12] to-[#080809] border border-white/[0.09] p-6 sm:p-12 shadow-2xl space-y-6">
+          <div class="space-y-2 max-w-3xl">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff4d5e]">AUTONOMÍA Y RENTABILIDAD</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
+              ¿Qué es el Panel Streaming?
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base text-neutral-300 font-light leading-relaxed max-w-4xl">
+            <p>
+              El <strong class="text-white font-semibold">Panel Streaming</strong> es una plataforma que te permite acceder a más de 100 servicios digitales a precios de proveedor, tanto para consumo personal como para reventa autorizada.
+            </p>
+            <p>
+              Tú decides tus precios de venta y gestionas tus propios márgenes de ganancia con total autonomía. No necesitas experiencia previa y puedes comenzar con una inversión inicial reducida.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: PROBLEMAS QUE AYUDA A SOLUCIONAR (CON COLORES DIFERENCIADOS)  -->
+      <!-- =================================================================== -->
+      <section id="problemas" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-8">
+        <div class="space-y-2 max-w-3xl">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff4d5e]">MENOS COMPLICACIONES · MÁS TIEMPO PARA VENDER</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
+            Problemas que ayuda a solucionar
+          </h2>
+          <p class="text-xs sm:text-base text-neutral-400 font-light">
+            Deja de perder tiempo gestionando diferentes proveedores y empieza a organizar tu negocio desde un mismo lugar.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Tarjeta 1: Rojo Carmesí -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-rose-950/35 via-[#101016] to-[#0b0b10] border border-rose-500/30 hover:border-rose-400/60 transition-all space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-rose-400 bg-rose-500/10 border border-rose-500/25 px-2.5 py-0.5 rounded-full">01 · AUTONOMÍA</span>
+              <span class="text-base">⚡</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Reduce la dependencia de proveedores</h3>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light">Evita esperas innecesarias de terceros que tardan en responder y opera directo desde tu panel.</p>
+          </div>
+
+          <!-- Tarjeta 2: Ámbar Dorado -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-950/35 via-[#101016] to-[#0b0b10] border border-amber-500/30 hover:border-amber-400/60 transition-all space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full">02 · TRANQUILIDAD</span>
+              <span class="text-base">🔑</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Gestiona inconvenientes con accesos</h3>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light">Resuelve incidencias con códigos y accesos de forma ordenada sin perder el ritmo de tus ventas.</p>
+          </div>
+
+          <!-- Tarjeta 3: Verde Esmeralda -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-emerald-950/35 via-[#101016] to-[#0b0b10] border border-emerald-500/30 hover:border-emerald-400/60 transition-all space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full">03 · RESPALDO</span>
+              <span class="text-base">🛡️</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Soporte y garantías según servicio</h3>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light">Accede a soporte técnico y garantías claras según las condiciones de cada servicio adquirido.</p>
+          </div>
+
+          <!-- Tarjeta 4: Azul Eléctrico -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-sky-950/35 via-[#101016] to-[#0b0b10] border border-sky-500/30 hover:border-sky-400/60 transition-all space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-sky-400 bg-sky-500/10 border border-sky-500/25 px-2.5 py-0.5 rounded-full">04 · COMODIDAD</span>
+              <span class="text-base">⏱️</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Ahorra tiempo gestionando pedidos</h3>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light">Procesa y entrega tus pedidos al instante sin tener que saltar entre decenas de chats.</p>
+          </div>
+
+          <!-- Tarjeta 5: Violeta -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-violet-950/35 via-[#101016] to-[#0b0b10] border border-violet-500/30 hover:border-violet-400/60 transition-all space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-violet-400 bg-violet-500/10 border border-violet-500/25 px-2.5 py-0.5 rounded-full">05 · RENTABILIDAD</span>
+              <span class="text-base">📈</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Compara precios y mejora márgenes</h3>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light">Visualiza costos reales de proveedor y define tus propios precios de venta con mayor ganancia.</p>
+          </div>
+
+          <!-- Tarjeta 6: Cian -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-cyan-950/35 via-[#101016] to-[#0b0b10] border border-cyan-500/30 hover:border-cyan-400/60 transition-all space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 px-2.5 py-0.5 rounded-full">06 · ORGANIZACIÓN</span>
+              <span class="text-base">🎯</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Centraliza tus operaciones</h3>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light">Tanto si estás empezando como si ya vendes, simplifica toda la gestión desde un solo lugar.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: NUESTRA DIFERENCIACIÓN                                        -->
+      <!-- =================================================================== -->
+      <section class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#161218] via-[#0e0e14] to-[#080809] border border-[#F00016]/25 p-6 sm:p-12 space-y-6 shadow-2xl">
+          <div class="space-y-2 max-w-3xl">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff4d5e]">PROFESIONALISMO Y SIMPLICIDAD</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
+              Mucho más que un Panel Streaming
+            </h2>
+            <p class="text-xs sm:text-base text-neutral-300 font-light leading-relaxed">
+              No solo te damos acceso a precios de proveedor. Dependiendo del pack que elijas, también tendrás herramientas para gestionar, promocionar y hacer crecer tu negocio sin empezar todo desde cero.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] space-y-1">
+              <h3 class="text-sm font-bold text-white">Catálogo Web Propio</h3>
+              <p class="text-xs text-neutral-400 font-light">Imagen profesional con tu marca, precios y contacto directo a WhatsApp.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] space-y-1">
+              <h3 class="text-sm font-bold text-white">Gestor de Clientes</h3>
+              <p class="text-xs text-neutral-400 font-light">Controla clientes, cuentas, ventas y vencimientos desde PC o celular.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] space-y-1">
+              <h3 class="text-sm font-bold text-white">Publicidad Incluida</h3>
+              <p class="text-xs text-neutral-400 font-light">Material listo para promocionar tus servicios y atraer compradores.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] space-y-1">
+              <h3 class="text-sm font-bold text-white">Capacitación y Recursos</h3>
+              <p class="text-xs text-neutral-400 font-light">Aprende desde cero con guías paso a paso y herramientas de apoyo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: VIDEO DEL FUNCIONAMIENTO DEL PANEL + BOTÓN DE EXPLICACIÓN     -->
+      <!-- Para cambiar el video de YouTube en el futuro: pega el código       -->
+      <!-- "Insertar" de YouTube dentro de <div id="panel-video-box">          -->
+      <!-- =================================================================== -->
+      <section id="funcionamiento" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-6 border-t border-white/[0.06] text-center">
+        <div class="space-y-2 max-w-2xl mx-auto">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff4d5e]">OPERACIÓN AUTOMATIZADA</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
+            Mira cómo funciona el panel
+          </h2>
+        </div>
+
+        <!-- CUADRO PARA VIDEO DE YOUTUBE -->
+        <div class="w-full max-w-[780px] mx-auto shadow-2xl">
+          <div class="rounded-2xl sm:rounded-3xl p-1 sm:p-1.5 bg-gradient-to-b from-neutral-800/90 via-neutral-900/95 to-neutral-950 border border-neutral-800 overflow-hidden">
+            <div class="flex items-center justify-between px-3.5 sm:px-5 py-2 sm:py-2.5 bg-neutral-950/90 border-b border-neutral-900/80 rounded-t-xl sm:rounded-t-2xl">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#F00016] animate-pulse"></span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-neutral-200">
+                  DEMOSTRACIÓN DEL PANEL STREAMING
+                </span>
+              </div>
+              <span class="text-[10px] font-mono text-neutral-500 uppercase">PASO A PASO</span>
+            </div>
+
+            <div id="panel-video-box" class="relative w-full aspect-video bg-black rounded-b-xl sm:rounded-b-2xl overflow-hidden">
+              <!-- REEMPLAZA ESTE IFRAME CON TU VIDEO DE YOUTUBE DEL FUNCIONAMIENTO DEL PANEL -->
+              <iframe
+                class="w-full h-full border-0"
+                src="https://www.youtube.com/embed/zbMpuR7-Fec?rel=0"
+                title="Funcionamiento del Panel Streaming NEXO"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTÓN FUNCIONAMIENTO DEL PANEL + BOTÓN GUÍA BINANCE -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="openModal('howItWorksModal')"
+            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#F00016] hover:bg-[#FF1F2F] text-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer btn-shimmer glow-crimson"
+          >
+            ⚙️ El funcionamiento del panel
+          </button>
+
+          <!-- REEMPLAZA "#" POR EL LINK DE TU GUÍA DE BINANCE -->
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all"
+          >
+            📘 Guía paso a paso de Binance
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: CAPTURAS DE PAGO Y PRUEBAS REALES                             -->
+      <!-- =================================================================== -->
+      <section id="pruebas" class="py-16 sm:py-24 bg-neutral-950/60 border-t border-neutral-900/60 relative select-none overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#F00016] animate-pulse"></span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#ff4d5e]">CONFIANZA Y REFERENCIAS</span>
+              </div>
+              <h2 class="text-2xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight">
+                Pagos y pruebas reales
+              </h2>
+              <p class="text-xs sm:text-sm text-neutral-400 max-w-xl leading-relaxed">
+                Capturas reales de clientes que ya activaron su panel y herramientas con NEXO. Toca cualquier imagen para ampliarla.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0 self-start md:self-auto">
+              <button id="prev-proof" aria-label="Anterior prueba" class="w-11 h-11 rounded-full border flex items-center justify-center text-lg font-bold transition-all shadow-lg cursor-pointer bg-neutral-900 border-neutral-700 text-white hover:bg-[#F00016] hover:border-[#F00016] hover:scale-105 active:scale-95">
+                ‹
+              </button>
+              <button id="next-proof" aria-label="Siguiente prueba" class="w-11 h-11 rounded-full border flex items-center justify-center text-lg font-bold transition-all shadow-lg cursor-pointer bg-neutral-900 border-neutral-700 text-white hover:bg-[#F00016] hover:border-[#F00016] hover:scale-105 active:scale-95">
+                ›
+              </button>
+            </div>
+          </div>
+
+          <div class="relative w-full overflow-hidden">
+            <div class="absolute top-0 bottom-0 left-0 w-6 sm:w-16 bg-gradient-to-r from-[#080809] to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute top-0 bottom-0 right-0 w-6 sm:w-16 bg-gradient-to-l from-[#080809] to-transparent z-10 pointer-events-none"></div>
+
+            <div id="proofs-container" class="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-none scroll-smooth pb-4 pt-1 snap-x snap-mandatory"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: LOS 3 PACKS CON CORCHETE DESPLEGABLE (BENEFICIOS OCULTOS)     -->
+      <!-- =================================================================== -->
+      <section id="packs" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] space-y-12">
+        <div class="text-center space-y-3 max-w-2xl mx-auto">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff4d5e]">ACCESIBILIDAD Y CRECIMIENTO</span>
+          <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
+            Elige tu pack de acceso
+          </h2>
+          <p class="text-xs sm:text-base text-neutral-400 font-light">
+            Flexibilidad para empezar con lo que necesites y escalar a tu propio ritmo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
+
+          <!-- 1. PACK BÁSICO -->
+          <div class="flex flex-col p-6 sm:p-8 rounded-3xl bg-[#101015]/90 border border-white/[0.1] hover:border-white/25 transition-all shadow-xl">
+            <div class="mb-5 space-y-2 text-center">
+              <span class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded font-bold bg-white/[0.06] text-neutral-300">
+                PAGO ÚNICO
+              </span>
+              <h3 class="text-2xl font-black text-white">Pack Básico</h3>
+              <div class="flex items-baseline justify-center gap-1.5 pt-1">
+                <span class="text-4xl font-black text-white">$3.99</span>
+                <span class="text-xs text-neutral-400 font-medium">USD</span>
+              </div>
+              <p class="text-xs sm:text-sm text-neutral-200 font-semibold pt-1">
+                Empieza con lo esencial.
+              </p>
+              <p class="text-xs text-neutral-400 font-light leading-relaxed">
+                Ideal para quienes quieren conocer el panel, acceder a sus precios y comenzar con una inversión reducida.
+              </p>
+            </div>
+
+            <!-- CORCHETE DESPLEGABLE DE BENEFICIOS -->
+            <details class="pack-accordion rounded-2xl bg-black/40 border border-white/[0.08] mb-6 overflow-hidden">
+              <summary class="px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-sky-300 cursor-pointer flex items-center justify-between select-none bg-white/[0.02] hover:bg-white/[0.05] transition-colors">
+                <span>[ Ver beneficios incluidos ]</span>
+                <span class="chevron-icon transition-transform duration-200">▼</span>
+              </summary>
+              <div class="p-4 border-t border-white/[0.08]">
+                <ul class="space-y-3 text-xs sm:text-sm text-neutral-300">
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Activación de Panel Streaming.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Grupo de publicidad streaming.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Excel de gestión de ventas.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Canva Pro a tu correo.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Capacitación del panel.</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <a
+              href="https://wa.me/593991296279?text=Hola%2C%20quiero%20activar%20el%20Pack%20B%C3%A1sico%20de%20%243.99%20USD."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full block text-center py-4 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/20 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all"
+            >
+              Activar Básico →
+            </a>
+          </div>
+
+          <!-- 2. PACK ESTÁNDAR (RECOMENDADO) -->
+          <div class="relative flex flex-col p-6 sm:p-8 rounded-3xl bg-[#12121a]/95 border-2 border-[#F00016] shadow-[0_0_35px_rgba(240,0,22,0.2)] transition-all">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#F00016] text-white text-[10px] font-black uppercase tracking-widest py-1 px-3.5 rounded-full shadow-lg whitespace-nowrap">
+              RECOMENDADO
+            </div>
+
+            <div class="mb-5 space-y-2 text-center">
+              <span class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded font-bold bg-[#F00016]/15 text-[#ff4d5e] border border-[#F00016]/30">
+                PAGO ÚNICO
+              </span>
+              <h3 class="text-2xl font-black text-white">Pack Estándar</h3>
+              <div class="flex items-baseline justify-center gap-1.5 pt-1">
+                <span class="text-4xl font-black text-white">$7.99</span>
+                <span class="text-xs text-neutral-400 font-medium">USD</span>
+              </div>
+              <p class="text-xs sm:text-sm text-white font-semibold pt-1">
+                Profesionaliza tu negocio.
+              </p>
+              <p class="text-xs text-neutral-400 font-light leading-relaxed">
+                Ideal para quienes quieren vender, organizar sus clientes y contar con herramientas para promocionar sus servicios.
+              </p>
+            </div>
+
+            <!-- CORCHETE DESPLEGABLE DE BENEFICIOS -->
+            <details class="pack-accordion rounded-2xl bg-black/40 border border-[#F00016]/30 mb-6 overflow-hidden">
+              <summary class="px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-[#ff6b7a] cursor-pointer flex items-center justify-between select-none bg-[#F00016]/10 hover:bg-[#F00016]/15 transition-colors">
+                <span>[ Ver beneficios incluidos ]</span>
+                <span class="chevron-icon transition-transform duration-200">▼</span>
+              </summary>
+              <div class="p-4 border-t border-white/[0.08]">
+                <ul class="space-y-3 text-xs sm:text-sm text-neutral-300">
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Activación de Panel Streaming.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span><strong>Poder de Afiliación.</strong></span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Panel para vender Seguidores, likes, etc.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Publicidad Exclusiva streaming.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Canva Pro a tu correo.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Panel de Gestión: Administra clientes, cuentas, ventas y vencimientos desde PC o celular.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Catálogo Web Profesional: tu propio catálogo con nombre, logo, precios y contacto por WhatsApp.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Capacitación paso a paso.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Excel de ventas.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>APK Xuper Hidra.</span></li>
+                  <li class="flex items-start gap-2.5 pt-2 border-t border-white/[0.08]"><span class="font-bold">🎁</span><span><strong class="text-white">REGALO:</strong> +14 Proveedores &amp; Bots Telegram.</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <a
+              href="https://wa.me/593991296279?text=Hola%2C%20quiero%20activar%20el%20Pack%20Est%C3%A1ndar%20de%20%247.99%20USD."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full block text-center py-4 rounded-xl bg-[#F00016] hover:bg-[#FF1F2F] text-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all btn-shimmer glow-crimson"
+            >
+              Activar Estándar →
+            </a>
+          </div>
+
+          <!-- 3. PACK PREMIUM VIP -->
+          <div class="relative flex flex-col p-6 sm:p-8 rounded-3xl bg-[#101015]/90 border-2 border-[#D4AF37]/75 shadow-[0_0_30px_rgba(212,175,55,0.16)] transition-all">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#D4AF37] text-black text-[10px] font-black uppercase tracking-widest py-1 px-3.5 rounded-full shadow-lg whitespace-nowrap">
+              SOLO POR DICIEMBRE
+            </div>
+
+            <div class="mb-5 space-y-2 text-center">
+              <span class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded font-bold bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30">
+                PAGO ÚNICO
+              </span>
+              <h3 class="text-2xl font-black text-[#D4AF37]">Pack Premium VIP</h3>
+              <div class="flex items-baseline justify-center gap-1.5 pt-1">
+                <span class="text-4xl font-black text-[#D4AF37]">$17.00</span>
+                <span class="text-xs text-neutral-400 font-medium">USD</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#D4AF37] font-semibold pt-1">
+                Lleva tu negocio al siguiente nivel.
+              </p>
+              <p class="text-xs text-neutral-400 font-light leading-relaxed">
+                Pensado para quienes buscan ampliar sus conocimientos, acceder a más herramientas y diversificar sus actividades digitales autorizadas.
+              </p>
+            </div>
+
+            <!-- CORCHETE DESPLEGABLE DE BENEFICIOS VIP -->
+            <details class="pack-accordion rounded-2xl bg-black/40 border border-[#D4AF37]/30 mb-6 overflow-hidden">
+              <summary class="px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-[#f3d982] cursor-pointer flex items-center justify-between select-none bg-[#D4AF37]/10 hover:bg-[#D4AF37]/15 transition-colors">
+                <span>[ Ver todos los beneficios VIP ]</span>
+                <span class="chevron-icon transition-transform duration-200">▼</span>
+              </summary>
+              <div class="p-4 border-t border-white/[0.08]">
+                <ul class="space-y-3 text-xs sm:text-sm text-neutral-300">
+                  <li class="flex items-start gap-2.5"><span class="text-[#D4AF37] font-bold">👑</span><span>3 Grupos de Métodos Streaming para aprender a sacar cuentas.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#D4AF37] font-bold">👑</span><span>Curso Profesional Negocio VideoJuegos Digitales.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#D4AF37] font-bold">👑</span><span>Curso de Facebook Ads enfocado en vender Streaming.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#D4AF37] font-bold">👑</span><span>Curso exclusivo de Facebook Marketplace para streaming.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#D4AF37] font-bold">👑</span><span>Panel / Bot de Números Virtuales.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#D4AF37] font-bold">👑</span><span>Grupo exclusivo de APKs VIP.</span></li>
+
+                  <li class="flex items-start gap-2.5 pt-3 border-t border-[#D4AF37]/25">
+                    <span class="text-[#D4AF37] font-bold">✦</span>
+                    <span><strong class="text-[#D4AF37]">ADEMÁS INCLUYE TODO EL PACK ESTÁNDAR:</strong></span>
+                  </li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Activación de Panel Streaming.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span><strong>Poder de Afiliación.</strong></span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Acceso a Panel de Seguidores y Redes Sociales.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Publicidad EXCLUSIVA DIARIA.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Acceso a Canva Pro Edu.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Panel de Gestión: Administra clientes, cuentas, ventas y vencimientos desde PC o celular.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Catálogo Web Profesional: tu propio catálogo con nombre, logo, precios y contacto por WhatsApp.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Capacitación PREMIUM.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>Excel de ventas.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">✦</span><span>APK Xuper Hidra.</span></li>
+                  <li class="flex items-start gap-2.5 pt-2 border-t border-white/[0.08]"><span class="font-bold">🎁</span><span><strong class="text-white">REGALO:</strong> +14 Proveedores &amp; Bots Telegram.</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <a
+              href="https://wa.me/593991296279?text=Hola%2C%20quiero%20adquirir%20el%20Pack%20Premium%20VIP%20de%20%2417.00%20USD."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full block text-center py-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] text-black font-black text-xs sm:text-sm uppercase tracking-wider transition-all hover:opacity-95"
+            >
+              Adquirir Premium VIP →
+            </a>
+          </div>
+
+        </div>
+
+        <!-- TEXTO DEBAJO DE LOS 3 PACKS: EMPIEZA A TU RITMO -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-white/[0.03] border border-white/[0.1] max-w-5xl mx-auto space-y-3 text-center sm:text-left">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-lg sm:text-xl font-black text-white uppercase tracking-tight">
+              Empieza a tu ritmo · Sin mensualidades obligatorias
+            </h3>
+            <span class="text-[11px] font-mono font-bold text-emerald-400 uppercase">
+              Mejora de pack pagando solo la diferencia
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+            Los tres packs incluyen acceso al mismo Panel Streaming principal y a los mismos precios de proveedor. Lo que cambia son las herramientas y beneficios adicionales. Puedes comenzar con cualquier pack y mejorarlo posteriormente pagando únicamente la diferencia.
+          </p>
+        </div>
+      </section>
+
+      <!-- PREGUNTAS FRECUENTES (FAQ) -->
+      <section id="faq" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/[0.06] space-y-6">
+        <div class="text-center space-y-2">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff4d5e]">CLARIDAD Y CONFIANZA</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
+            Preguntas frecuentes
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="rounded-2xl bg-[#101016] border border-white/[0.08] p-4 sm:p-5">
+            <summary class="font-bold text-sm sm:text-base text-white cursor-pointer list-none">
+              ¿Qué métodos de pago aceptan?
+            </summary>
+            <p class="text-xs sm:text-sm text-neutral-400 font-light mt-3 leading-relaxed">
+              Aceptamos pagos mediante <strong class="text-neutral-200">Binance Pay (USDT / USDC)</strong>, <strong class="text-neutral-200">transferencia bancaria</strong> y <strong class="text-neutral-200">pago con tarjeta</strong> (consúltanos por WhatsApp para coordinar tu enlace o datos de pago).
+            </p>
+          </details>
+
+          <details class="rounded-2xl bg-[#101016] border border-white/[0.08] p-4 sm:p-5">
+            <summary class="font-bold text-sm sm:text-base text-white cursor-pointer list-none">
+              ¿Cómo funcionan las garantías y los reembolsos?
+            </summary>
+            <p class="text-xs sm:text-sm text-neutral-400 font-light mt-3 leading-relaxed">
+              Las incidencias o garantías de los servicios adquiridos dentro del panel se gestionan mediante soporte y reembolso en <strong class="text-neutral-200">saldo dentro del mismo panel</strong> según las condiciones de cada servicio. El <strong class="text-neutral-200">pago único de activación del pack</strong> corresponde al acceso, herramientas y acompañamiento inicial, por lo que no aplica devolución de dinero a cuenta bancaria una vez activado.
+            </p>
+          </details>
+
+          <details class="rounded-2xl bg-[#101016] border border-white/[0.08] p-4 sm:p-5">
+            <summary class="font-bold text-sm sm:text-base text-white cursor-pointer list-none">
+              ¿Puedo subir de pack más adelante?
+            </summary>
+            <p class="text-xs sm:text-sm text-neutral-400 font-light mt-3 leading-relaxed">
+              Sí. Puedes empezar con el Pack Básico o Estándar y pasar a un pack superior cuando lo desees abonando únicamente la diferencia de precio.
+            </p>
+          </details>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full bg-[#080809] border-t border-white/[0.08] py-8 pb-36 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <div class="flex items-center gap-2 text-center sm:text-left">
+          <span class="font-extrabold tracking-widest text-white">NEXO | PANEL STREAMING™</span>
+          <span>· © 2026 Todos los derechos reservados.</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="https://nexostream-vip.netlify.app/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Web de más info</a>
+          <a href="https://wa.me/593991296279" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GUIA: DOBLE GLOBO FLOTANTE A LA DERECHA (ELEVADO)                     -->
+  <!-- Globo 1: WhatsApp con ícono de Araña                                  -->
+  <!-- Globo 2 (debajo): Enlace a https://nexostream-vip.netlify.app/        -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-24 sm:bottom-20 right-4 sm:right-6 z-40 flex flex-col items-end gap-3 select-none">
+
+    <!-- GLOBO 1: WHATSAPP CON ARAÑA -->
+    <div class="flex items-center gap-2.5">
+      <div id="wa-bubble" class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-neutral-950/95 border border-neutral-800 text-xs shadow-2xl backdrop-blur-xl">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <a href="https://wa.me/593991296279?text=%C2%A1Hola!%20Tengo%20una%20consulta%20sobre%20el%20Panel%20Streaming%20de%20NEXO." target="_blank" rel="noopener noreferrer" class="flex flex-col text-left hover:opacity-90 transition-opacity">
+          <span class="text-white font-bold tracking-tight text-[11px]">¿Tienes preguntas?</span>
+          <span class="text-neutral-400 text-[10px]">Escríbenos por WhatsApp</span>
+        </a>
+        <button type="button" onclick="document.getElementById('wa-bubble').remove()" class="ml-1 p-1 text-neutral-500 hover:text-white rounded-lg hover:bg-neutral-900 transition-colors cursor-pointer" title="Cerrar mensaje">
+          ✕
+        </button>
+      </div>
+
+      <a
+        href="https://wa.me/593991296279?text=%C2%A1Hola!%20Quisiera%20informaci%C3%B3n%20sobre%20el%20Panel%20Streaming%20de%20NEXO."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
+        class="relative group flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-[#05080d] shadow-xl shadow-emerald-950/60 hover:shadow-emerald-500/40 hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer"
+      >
+        <span class="absolute inset-0 rounded-full bg-[#25D366] opacity-30 animate-ping group-hover:opacity-50"></span>
+        <!-- ICONO DE ARAÑA NEXO -->
+        <svg class="w-8 h-8 relative z-10 transition-transform duration-300 group-hover:rotate-6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="32" cy="24" rx="7" ry="9" fill="currentColor" stroke="none"/>
+          <circle cx="32" cy="38" r="5.5" fill="currentColor" stroke="none"/>
+          <path d="M26 32 L13 21 L8 34" />
+          <path d="M25 36 L10 33 L7 47" />
+          <path d="M26 40 L14 45 L13 57" />
+          <path d="M38 32 L51 21 L56 34" />
+          <path d="M39 36 L54 33 L57 47" />
+          <path d="M38 40 L50 45 L51 57" />
+        </svg>
+        <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-black text-[#25D366] border border-[#25D366] text-[9px] font-black z-20">WA</span>
+      </a>
+    </div>
+
+    <!-- GLOBO 2 (DEBAJO): ENLACE A WEB DE MÁS INFO Y BENEFICIOS -->
+    <a
+      href="https://nexostream-vip.netlify.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Ver más info y beneficios"
+      class="group flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#11131a]/95 hover:bg-[#F00016] border border-white/15 hover:border-[#F00016] text-white shadow-2xl backdrop-blur-xl transition-all duration-300 hover:scale-105 active:scale-95"
+    >
+      <span class="w-2 h-2 rounded-full bg-[#F00016] group-hover:bg-white animate-pulse"></span>
+      <span class="text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap">Ver más info y beneficios →</span>
+    </a>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GUIA: MODAL EXPLICACIÓN FUNCIONAMIENTO DEL PANEL                      -->
+  <!-- ===================================================================== -->
+  <div id="howItWorksModal" onclick="closeModal('howItWorksModal')" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md items-center justify-center p-3 sm:p-5">
+    <div onclick="event.stopPropagation()" class="relative max-w-lg w-full bg-[#101014] border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between gap-4 pb-3 border-b border-white/[0.08]">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff4d5e]">SISTEMA AUTOMÁTICO</span>
+          <h3 class="text-xl font-black text-white uppercase tracking-tight">Funcionamiento del Panel</h3>
+        </div>
+        <button type="button" onclick="closeModal('howItWorksModal')" class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-[#F00016] text-white font-bold flex items-center justify-center transition-colors cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm text-neutral-200 leading-relaxed font-light">
+        <p class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] text-white font-medium">
+          Con el acceso, solo recargas, compras el servicio que quieres, las credenciales te salen automáticamente, y luego con un botón se manda a tu cliente todas las credenciales y demás.
+        </p>
+        <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-300">
+          <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">1.</span><span><strong>Recargas saldo</strong> en USDT (desde $1.50 vía Binance).</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">2.</span><span><strong>Seleccionas el servicio</strong> que te pidió tu cliente a precio de proveedor.</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">3.</span><span><strong>Obtienes correo, contraseña, perfil y PIN</strong> al instante en pantalla.</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-[#F00016] font-bold">4.</span><span><strong>Copias y envías con un clic</strong> toda la información ordenada a tu cliente.</span></li>
+        </ul>
+      </div>
+
+      <div class="pt-2">
+        <a href="#packs" onclick="closeModal('howItWorksModal')" class="w-full block text-center py-3.5 rounded-xl bg-[#F00016] hover:bg-[#FF1F2F] text-white font-black text-xs uppercase tracking-wider transition-all">
+          Elegir mi pack de acceso →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GUIA: MODAL DE PRECIOS DE FÁBRICA (GOOGLE SHEETS)                     -->
+  <!-- ===================================================================== -->
+  <div id="pricesModal" onclick="closeModal('pricesModal')" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md items-center justify-center p-3 sm:p-5">
+    <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full bg-[#101014] border border-white/15 rounded-3xl p-5 sm:p-7 shadow-2xl flex flex-col max-h-[86vh]">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff4d5e]">ACTUALIZACIÓN EN VIVO</span>
+          <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight">Precios de Fábrica</h3>
+        </div>
+        <button type="button" onclick="closeModal('pricesModal')" class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-[#F00016] text-white font-bold flex items-center justify-center transition-colors cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div id="pricesModalBody" class="flex-1 overflow-y-auto custom-scroll py-4 space-y-2">
+        <p class="text-center text-xs text-neutral-400 py-8">Cargando lista de precios...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GUIA: MODAL LIGHTBOX PARA AMPLIAR CAPTURAS DE PAGO                    -->
+  <!-- ===================================================================== -->
+  <div id="lightboxModal" onclick="closeModal('lightboxModal')" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-lg w-full bg-neutral-900 border border-neutral-800 rounded-3xl p-4 shadow-2xl">
+      <button type="button" onclick="closeModal('lightboxModal')" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-[#F00016] text-white font-bold flex items-center justify-center shadow-lg cursor-pointer">✕</button>
+      <img id="lightboxImg" src="" alt="Captura ampliada" class="w-full max-h-[80vh] object-contain rounded-2xl bg-black" />
+      <p id="lightboxCaption" class="text-center text-xs text-neutral-400 mt-3 font-medium"></p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GUIA: CAPTURAS DE PAGO Y PRUEBAS REALES
+    // Si subes una carpeta "imagenes/" junto a este index.html en GitHub,
+    // puedes cambiar las rutas por: "imagenes/C1.jpg", "imagenes/C2.jpg", etc.
+    // =========================================================================
+    const capturasPagos = [
+      { img: "https://nexostream-vip.netlify.app/imagenes/C1.jpg", titulo: "Pago Confirmado #1" },
+      { img: "https://nexostream-vip.netlify.app/imagenes/C2.jpg", titulo: "Pago Confirmado #2" },
+      { img: "https://nexostream-vip.netlify.app/imagenes/C3.png", titulo: "Pago Confirmado #3" },
+      { img: "https://nexostream-vip.netlify.app/imagenes/C4.png", titulo: "Pago Confirmado #4" },
+      { img: "https://nexostream-vip.netlify.app/imagenes/C5.png", titulo: "Pago Confirmado #5" },
+      { img: "https://nexostream-vip.netlify.app/imagenes/C6.png", titulo: "Pago Confirmado #6" },
+      { img: "https://nexostream-vip.netlify.app/imagenes/C7.png", titulo: "Pago Confirmado #7" },
+      { img: "https://nexostream-vip.netlify.app/imagenes/C8.png", titulo: "Pago Confirmado #8" }
+    ];
+
+    const proofsContainer = document.getElementById("proofs-container");
+    proofsContainer.innerHTML = capturasPagos.map(item => `
+      <div onclick="openLightbox('${item.img}', '${item.titulo}')" class="snap-start flex-shrink-0 w-[260px] sm:w-[310px] md:w-[340px] group relative flex flex-col justify-between p-4 rounded-3xl bg-neutral-900/50 border border-neutral-800/80 hover:border-[#F00016]/60 transition-all duration-300 shadow-xl cursor-pointer hover:scale-[1.02]">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <div class="text-[#F00016] text-xs tracking-tighter">★★★★★</div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-950/80 border border-neutral-800 text-[10px] font-semibold text-neutral-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span>Verificado</span>
+          </div>
+        </div>
+        <div class="relative w-full rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800/60 flex items-center justify-center min-h-[260px] max-h-[400px]">
+          <img src="${item.img}" alt="${item.titulo}" loading="lazy" class="w-full h-auto object-contain max-h-[400px] group-hover:scale-[1.02] transition-all duration-300" />
+          <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+            <div class="px-4 py-2 rounded-full bg-neutral-900/95 border border-neutral-700 text-white text-xs font-bold shadow-2xl">
+              🔍 Ampliar captura
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-neutral-900 flex items-center justify-between text-neutral-400 text-[11px] px-1 font-medium">
+          <span class="truncate max-w-[180px]">${item.titulo}</span>
+          <span class="text-[#ff4d5e] font-semibold group-hover:underline shrink-0">Ver →</span>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById("prev-proof").addEventListener("click", () => {
+      proofsContainer.scrollBy({ left: -300, behavior: "smooth" });
+    });
+    document.getElementById("next-proof").addEventListener("click", () => {
+      proofsContainer.scrollBy({ left: 300, behavior: "smooth" });
+    });
+
+    // =========================================================================
+    // GUIA: CONEXIÓN EN VIVO CON TU GOOGLE SHEETS DE PRECIOS DE FÁBRICA
+    // =========================================================================
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/1D-ZlJbg8xTBXbZnEiYqgsiWMkf_umuhLxbqd09p_YJo/export?format=csv";
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove("hidden");
+        el.classList.add("flex");
+      }
+      if (id === "pricesModal") {
+        loadSheetPrices();
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove("flex");
+        el.classList.add("hidden");
+      }
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption;
+      openModal("lightboxModal");
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let val = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"' && text[i + 1] === '"') {
+            val += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            val += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(val);
+          val = "";
+        } else if (ch === "\n" || ch === "\r") {
+          row.push(val);
+          rows.push(row);
+          row = [];
+          val = "";
+          if (ch === "\r" && text[i + 1] === "\n") i++;
+        } else {
+          val += ch;
+        }
+      }
+      if (val.length > 0 || row.length > 0) {
+        row.push(val);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    async function loadSheetPrices() {
+      const body = document.getElementById("pricesModalBody");
+      body.innerHTML = `<p class="text-center text-xs text-neutral-400 py-8">Conectando con la lista de precios...</p>`;
+      try {
+        const res = await fetch(CSV_URL);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+        let html = "";
+
+        rows.forEach(r => {
+          const filled = r.map(c => c.trim()).filter(Boolean);
+          if (!filled.length) return;
+
+          if (filled.length === 1) {
+            const title = filled[0];
+            if (title.toLowerCase() === "panel" || title.toLowerCase().includes("servicio")) return;
+            html += `<div class="pt-4 pb-1.5 border-b border-[#F00016]/30 text-xs font-black uppercase tracking-wider text-[#ff4d5e]">${title}</div>`;
+          } else if (filled.length >= 2) {
+            const name = filled[0];
+            const price = filled[1];
+            if (name.toLowerCase().includes("servicio") || price.toLowerCase().includes("precio") || price === "($)") return;
+            html += `
+              <div class="flex items-center justify-between gap-3 py-2.5 px-3 rounded-xl bg-white/[0.02] border border-white/[0.05] text-xs sm:text-sm">
+                <span class="text-neutral-200">${name}</span>
+                <span class="font-mono font-bold text-emerald-400 shrink-0">${price}</span>
+              </div>
+            `;
+          }
+        });
+
+        body.innerHTML = html || `<p class="text-center text-xs text-neutral-400 py-8">No hay precios disponibles en este momento.</p>`;
+      } catch (err) {
+        body.innerHTML = `<p class="text-center text-xs text-red-400 py-8">No se pudo cargar la lista en este momento.</p>`;
+      }
+    }
+  </script>
+
+</body>
+</html>
